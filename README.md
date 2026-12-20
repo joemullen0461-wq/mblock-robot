@@ -10,8 +10,12 @@ Canonical project reference for the original Makeblock mBot (mCore), Arduino C++
 - Previously working motor polarity: M1 positive and M2 negative for forward motion.
 - Previously working floor sensor configuration: PORT_2, safe surface reading 3. Reconfirm before integrating.
 
-For future firmware, consult this repository first, preserve verified diagnostic sketches, and version new navigation code separately. Integrated obstacle and edge avoidance has not yet been verified with the corrected ultrasonic port. Test on floor level; reflective sensors cannot guarantee fall prevention.
+For future firmware, consult this repository first, preserve verified diagnostic sketches, and version new navigation code separately. Integrated stop-only detection is now user-verified; autonomous avoidance remains untested. Test on floor level; reflective sensors cannot guarantee fall prevention.
 
 ## Verified edge and lift detection — 2026-12-20
 
-User confirmed `Edge_Detection_V1/Edge_Detection_V1.ino` works perfectly on hardware. PORT_2, safe reading 3, forward PWM 90, red stop on edge/lift, green automatic forward recovery on floor. Preserve exact tested sketch; its original pending-validation comment is superseded by this record. No ultrasonic logic. Both standalone modules are now verified by the user; combined navigation remains untested.
+User confirmed `Edge_Detection_V1/Edge_Detection_V1.ino` works perfectly on hardware. PORT_2, safe reading 3, forward PWM 90, red stop on edge/lift, green automatic forward recovery on floor. Preserve exact tested sketch; its original pending-validation comment is superseded by this record. No ultrasonic logic. Both standalone modules are now verified by the user; combined stop-only detection is now verified; autonomous navigation remains untested.
+
+## Verified hybrid detection — 2026-12-20
+
+User confirmed `Hybrid_Detection_V1/Hybrid_Detection_V1.ino` works on the robot. All three isolated sketches are now user-verified. See [validation and integration record](docs/VALIDATION.md) for wiring, behavior, limitations and revision history. Preserve all three sketches unchanged; develop autonomous navigation separately.
